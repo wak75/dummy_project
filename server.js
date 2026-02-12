@@ -17,7 +17,7 @@ const products = [
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'healthy', message: 'Server is up' });
+  res.status(200).json({ status: 'ok', message: 'Server is running' });
 });
 
 // Get all users
@@ -31,7 +31,7 @@ app.get('/api/users/:id', (req, res) => {
   const user = users.find(u => u.id === userId);
   
   if (!user) {
-    return res.status(404).json({ success: false, message: 'User does not exist' });
+    return res.status(404).json({ success: false, message: 'User not found' });
   }
   
   res.status(200).json({ success: true, data: user });
@@ -78,7 +78,7 @@ app.put('/api/products/:id', (req, res) => {
   const { price } = req.body;
   
   if (price === undefined || price === null) {
-    return res.status(400).json({ success: false, message: 'Price field is mandatory' });
+    return res.status(400).json({ success: false, message: 'Price is required' });
   }
   
   const productIndex = products.findIndex(p => p.id === productId);
@@ -88,7 +88,7 @@ app.put('/api/products/:id', (req, res) => {
   }
   
   products[productIndex].price = price;
-  res.status(201).json({ success: true, data: products[productIndex] });
+  res.status(200).json({ success: true, data: products[productIndex] });
 });
 
 // Delete user
